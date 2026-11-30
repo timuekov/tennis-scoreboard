@@ -2,6 +2,7 @@ package org.example.service;
 
 import com.fasterxml.jackson.databind.deser.DataFormatReaders;
 import org.example.model.Match;
+import org.example.model.MatchStatus;
 import org.example.model.Player;
 import org.example.model.Score;
 
@@ -11,9 +12,12 @@ public class MatchService {
 
     private final CurrentMatchStorage currentMatchStorage;
 
-    public MatchService(CurrentMatchStorage currentMatchStorage) {
+    private final FinishedMatchPersistenceService finishedMatchPersistenceService;
+
+    public MatchService(CurrentMatchStorage currentMatchStorage, FinishedMatchPersistenceService finishedMatchPersistenceService) {
 
         this.currentMatchStorage = currentMatchStorage;
+        this.finishedMatchPersistenceService = finishedMatchPersistenceService;
 
     }
 
@@ -61,6 +65,14 @@ public class MatchService {
             match.addPoint(2);
         } else {
             throw new IllegalArgumentException("Player not found.");
+
+        }
+
+        if (match.getStatus() == MatchStatus.FINISHED) {
+            finishedMatchPersistenceService.saveFinishedMatch(match);
+
+            currentMatchStorage.removeMatch(uuid);
+
         }
 
     }
