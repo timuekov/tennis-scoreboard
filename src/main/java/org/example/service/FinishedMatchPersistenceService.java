@@ -8,7 +8,9 @@ import org.example.model.Player;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.springframework.stereotype.Service;
 
+@Service
 public class FinishedMatchPersistenceService {
 
     private final SessionFactory sessionFactory;

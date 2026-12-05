@@ -209,6 +209,39 @@ public class MatchServiceTest {
 
 
     @Test
+    void createMatchShouldThrowExceptionWhenPlayerNameIsEmpty() {
+
+        CurrentMatchStorage currentMatchStorage = new CurrentMatchStorage();
+        MatchService matchService = new MatchService(currentMatchStorage, null);
+
+        assertThrows(IllegalArgumentException.class, () -> matchService.createMatch("", "Alex"));
+
+    }
+
+
+    @Test
+    void createMatchShouldThrowExceptionWhenPlayerNameIsBlank() {
+
+        CurrentMatchStorage currentMatchStorage = new CurrentMatchStorage();
+        MatchService matchService = new MatchService(currentMatchStorage, null);
+
+        assertThrows(IllegalArgumentException.class, () -> matchService.createMatch("Bob", "   "));
+
+    }
+
+
+    @Test
+    void createMatchShouldThrowExceptionWhenPlayerNameIsNull() {
+
+        CurrentMatchStorage currentMatchStorage = new CurrentMatchStorage();
+        MatchService matchService = new MatchService(currentMatchStorage, null);
+
+        assertThrows(IllegalArgumentException.class, () -> matchService.createMatch(null, "Alex"));
+
+    }
+
+
+    @Test
     void addPointToMatchShouldThrowExceptionWhenMatchNotFound() {
         CurrentMatchStorage currentMatchStorage = new CurrentMatchStorage();
 

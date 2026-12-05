@@ -5,9 +5,11 @@ import org.example.model.Match;
 import org.example.model.MatchStatus;
 import org.example.model.Player;
 import org.example.model.Score;
+import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
+@Service
 public class MatchService {
 
     private final CurrentMatchStorage currentMatchStorage;
@@ -24,6 +26,10 @@ public class MatchService {
 
     public UUID createMatch(String name1, String name2) {
 
+        if (name1 == null || name2 == null || name1.isBlank() || name2.isBlank()) {
+            throw new IllegalArgumentException("Player name must not be blank");
+        }
+
         if (name1.equals(name2)) {
             throw new IllegalArgumentException("Player names must be different");
         }
@@ -36,6 +42,8 @@ public class MatchService {
         UUID uuid = currentMatchStorage.addMatch(match);
 
         return uuid;
+
+
     }
 
 

@@ -9,6 +9,9 @@ import org.example.entity.MatchEntity;
 import org.example.entity.PlayerEntity;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
+import org.springframework.context.annotation.Bean;
+
+@org.springframework.context.annotation.Configuration
 
 
 public class HibernateUtil {
@@ -30,6 +33,7 @@ public class HibernateUtil {
         return properties;
     }
 
+    @Bean
     public SessionFactory createSessionFactory() {
 
         Configuration configuration = new Configuration();
