@@ -1,6 +1,7 @@
 package org.example.service;
 
 import com.fasterxml.jackson.databind.deser.DataFormatReaders;
+import org.example.exception.MatchNotFoundException;
 import org.example.model.Match;
 import org.example.model.MatchStatus;
 import org.example.model.Player;
@@ -52,7 +53,7 @@ public class MatchService {
 
         if (match == null) {
 
-            throw new IllegalArgumentException("Match not found");
+            throw new MatchNotFoundException("Match not found");
         }
         return match;
 

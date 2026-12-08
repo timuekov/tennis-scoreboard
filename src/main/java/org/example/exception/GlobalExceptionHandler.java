@@ -17,4 +17,10 @@ public class GlobalExceptionHandler {
 
         return response;
     }
+
+    @ExceptionHandler(MatchNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleMatchNotFoundException (MatchNotFoundException e) {
+        return new ErrorResponse(e.getMessage());
+    }
 }
