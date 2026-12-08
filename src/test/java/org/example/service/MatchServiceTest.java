@@ -2,6 +2,7 @@ package org.example.service;
 
 import org.example.config.HibernateUtil;
 import org.example.entity.MatchEntity;
+import org.example.exception.MatchNotFoundException;
 import org.example.model.Match;
 import org.example.model.MatchStatus;
 import org.hibernate.Session;
@@ -88,7 +89,7 @@ public class MatchServiceTest {
                 matchService.addPointToMatch(uuid, player1Name);
             }
 
-            assertThrows(IllegalArgumentException.class, () -> matchService.addPointToMatch(uuid, player1Name));
+            assertThrows(MatchNotFoundException.class, () -> matchService.addPointToMatch(uuid, player1Name));
 
             try (Session session = sessionFactory.openSession()) {
 
@@ -249,7 +250,7 @@ public class MatchServiceTest {
 
         UUID uuid = UUID.randomUUID();
 
-        assertThrows(IllegalArgumentException.class, () -> matchService.addPointToMatch(uuid, "Bob"));
+        assertThrows(MatchNotFoundException.class, () -> matchService.addPointToMatch(uuid, "Bob"));
     }
 
 
@@ -297,7 +298,7 @@ public class MatchServiceTest {
 
         UUID uuid = UUID.randomUUID();
 
-        assertThrows(IllegalArgumentException.class, () -> matchService.getMatchByUuid(uuid));
+        assertThrows(MatchNotFoundException.class, () -> matchService.getMatchByUuid(uuid));
 
     }
 

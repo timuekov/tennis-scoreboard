@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import org.example.dto.AddPointRequest;
 import org.example.dto.CreateMatchRequest;
 import org.example.dto.CreateMatchResponse;
 import org.example.dto.MatchScoreResponse;
@@ -46,5 +47,14 @@ public class MatchController {
     public MatchScoreResponse getMatch(@PathVariable("uuid") UUID uuid) {
         Match match = matchService.getMatchByUuid(uuid);
         return  matchScoreMapper.toResponse(match);
+    }
+
+
+    @PostMapping("/matches/{uuid}/point")
+    public MatchScoreResponse addPoint(@PathVariable("uuid") UUID uuid, @RequestBody AddPointRequest request) {
+
+        Match match = matchService.addPointToMatch(uuid, request.getName());
+        return matchScoreMapper.toResponse(match);
+
     }
 }

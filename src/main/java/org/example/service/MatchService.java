@@ -59,18 +59,24 @@ public class MatchService {
 
     }
 
-    void addPointToMatch(UUID uuid, String playerName) {
+    public Match addPointToMatch(UUID uuid, String playerName) {
 
         Match match = getMatchByUuid(uuid);
 
         Player player1 = match.getPlayer1();
         Player player2 = match.getPlayer2();
 
+        if (playerName == null || playerName.isBlank()) {
+            throw new IllegalArgumentException("Player name must not be blank");
+
+        }
+
+
         if (playerName.equals(player1.getName())) {
 
             match.addPoint(1);
 
-        }  else if (playerName.equals(player2.getName())) {
+        } else if (playerName.equals(player2.getName())) {
             match.addPoint(2);
         } else {
             throw new IllegalArgumentException("Player not found.");
@@ -84,6 +90,8 @@ public class MatchService {
 
         }
 
+        return match;
     }
+
 
 }

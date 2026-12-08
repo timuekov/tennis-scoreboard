@@ -1,5 +1,23 @@
 ### GET request to example server
-GET http://localhost:8080/tennis_scoreboard/matches/7029f0e4-8f39-464e-bc6b-4edd36f554a7
+GET http://localhost:8080/tennis_scoreboard/matches/70c0c6c7-382e-42a4-80b6-db1b0aaa2148
+
+
+###
+POST http://localhost:8080/tennis_scoreboard/matches/70c0c6c7-382e-42a4-80b6-db1b0aaa2148/point
+Content-Type: application/json
+
+{
+  "name": "Roger"
+}
+
+
+###
+POST http://localhost:8080/tennis_scoreboard/matches/70c0c6c7-382e-42a4-80b6-db1b0aaa2148/point
+Content-Type: application/json
+
+{
+  "name": "Novak"
+}
 
 ###
 POST http://localhost:8080/tennis_scoreboard/matches
