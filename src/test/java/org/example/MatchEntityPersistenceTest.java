@@ -1,19 +1,98 @@
 package org.example;
 
 import org.example.config.HibernateUtil;
+import org.example.dto.PlayerScoreResponse;
 import org.example.entity.MatchEntity;
 import org.example.entity.PlayerEntity;
+import org.example.model.Player;
+import org.example.service.FinishedMatchPersistenceService;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MatchEntityPersistenceTest {
+
+    @Test
+    void findAllFinishedMatchesReturnsSavedMatch() {
+
+        HibernateUtil hibernateUtil = new HibernateUtil();
+
+        try (SessionFactory sessionFactory = hibernateUtil.createSessionFactory()) {
+
+            Integer matchId;
+
+            Integer player1Id;
+            Integer player2Id;
+
+            try (Session session = sessionFactory.openSession()) {
+
+                Transaction transaction = session.beginTransaction();
+
+                PlayerEntity player1 = new PlayerEntity("Roger_" + UUID.randomUUID());
+                PlayerEntity player2 = new PlayerEntity("Rafael_" + UUID.randomUUID());
+
+                session.persist(player1);
+                session.persist(player2);
+
+                MatchEntity match = new MatchEntity(player1, player2, player1);
+
+                session.persist(match);
+
+                transaction.commit();
+
+                matchId = match.getId();
+                player1Id = player1.getId();
+                player2Id = player2.getId();
+
+            }
+
+            try {
+                FinishedMatchPersistenceService finishedMatchPersistenceService = new FinishedMatchPersistenceService(sessionFactory);
+
+                List<MatchEntity> matchEntities = finishedMatchPersistenceService.findAllFinishedMatches();
+
+                boolean found = false;
+
+                for (
+                        MatchEntity matchEntity : matchEntities) {
+
+                    if (matchEntity.getId().equals(matchId)) {
+
+                        found = true;
+                        break;
+                    }
+                }
+
+                assertTrue(found);
+            } finally {
+
+                try (Session session = sessionFactory.openSession()) {
+
+                    Transaction deleteTransaction = session.beginTransaction();
+
+                    MatchEntity loadedMatch = session.get(MatchEntity.class, matchId);
+
+                    session.remove(loadedMatch);
+
+                    PlayerEntity loadedPlayer1 = session.get(PlayerEntity.class, player1Id);
+                    PlayerEntity loadedPlayer2 = session.get(PlayerEntity.class, player2Id);
+
+                    session.remove(loadedPlayer1);
+                    session.remove(loadedPlayer2);
+                    deleteTransaction.commit();
+
+                }
+
+            }
+        }
+
+    }
 
     @Test
     void saveMatchWithExistingAndNewPlayer() {

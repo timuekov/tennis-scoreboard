@@ -10,6 +10,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class FinishedMatchPersistenceService {
 
@@ -35,19 +37,19 @@ public class FinishedMatchPersistenceService {
 
             try {
 
-               PlayerEntity player1Entity = findOrCreatePlayer(session, player1.getName());
-               PlayerEntity player2Entity = findOrCreatePlayer(session, player2.getName());
-               PlayerEntity winnerEntity;
+                PlayerEntity player1Entity = findOrCreatePlayer(session, player1.getName());
+                PlayerEntity player2Entity = findOrCreatePlayer(session, player2.getName());
+                PlayerEntity winnerEntity;
 
-               if (winner == player1) {
-                   winnerEntity = player1Entity;
-               } else {
-                   winnerEntity = player2Entity;
-               }
+                if (winner == player1) {
+                    winnerEntity = player1Entity;
+                } else {
+                    winnerEntity = player2Entity;
+                }
 
                 MatchEntity matchEntity = new MatchEntity(player1Entity, player2Entity, winnerEntity);
 
-               session.persist(matchEntity);
+                session.persist(matchEntity);
 
                 transaction.commit();
             } catch (RuntimeException e) {
@@ -72,4 +74,33 @@ public class FinishedMatchPersistenceService {
 
         return foundPlayer;
     }
+
+    public List<MatchEntity> findAllFinishedMatches() {
+
+        try (Session session = sessionFactory.openSession()) {
+
+            Transaction transaction = session.beginTransaction();
+
+            try {
+
+                List<MatchEntity> matchEntityList = session.createQuery(
+                        "FROM MatchEntity", MatchEntity.class).getResultList();
+
+                transaction.commit();
+
+                return matchEntityList;
+
+            } catch (RuntimeException e) {
+
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+                throw e;
+
+            }
+
+        }
+
+    }
+
 }
