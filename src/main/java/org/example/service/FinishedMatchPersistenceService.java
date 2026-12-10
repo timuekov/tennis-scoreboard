@@ -65,7 +65,7 @@ public class FinishedMatchPersistenceService {
 
     private PlayerEntity findOrCreatePlayer(Session session, String name) {
 
-        PlayerEntity foundPlayer = session.createQuery("FROM PlayerEntity  WHERE name = :playerName", PlayerEntity.class).setParameter("playerName", name).getSingleResultOrNull();
+        PlayerEntity foundPlayer = session.createQuery("FROM PlayerEntity WHERE name = :playerName", PlayerEntity.class).setParameter("playerName", name).getSingleResultOrNull();
 
         if (foundPlayer == null) {
             foundPlayer = new PlayerEntity(name);
@@ -84,7 +84,7 @@ public class FinishedMatchPersistenceService {
             try {
 
                 List<MatchEntity> matchEntityList = session.createQuery(
-                        "FROM MatchEntity", MatchEntity.class).getResultList();
+                        "FROM MatchEntity m JOIN FETCH m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner", MatchEntity.class).getResultList();
 
                 transaction.commit();
 
