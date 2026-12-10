@@ -75,6 +75,35 @@ public class FinishedMatchPersistenceService {
         return foundPlayer;
     }
 
+    public List<MatchEntity> findFinishedMatchesByPlayerName(String playerName) {
+
+        try (Session session = sessionFactory.openSession()) {
+
+            Transaction transaction = session.beginTransaction();
+
+            try {
+
+                List<MatchEntity> matchEntityList = session.createQuery(
+                        "FROM MatchEntity m JOIN FETCH m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner WHERE m.player1.name = :playerName OR m.player2.name = :playerName",
+                        MatchEntity.class).setParameter("playerName", playerName).getResultList();
+
+                transaction.commit();
+
+                return matchEntityList;
+
+            } catch (RuntimeException e) {
+
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+                throw e;
+
+            }
+
+        }
+
+    }
+
     public List<MatchEntity> findAllFinishedMatches() {
 
         try (Session session = sessionFactory.openSession()) {
