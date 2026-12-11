@@ -84,8 +84,9 @@ public class FinishedMatchPersistenceService {
             try {
 
                 List<MatchEntity> matchEntityList = session.createQuery(
-                        "FROM MatchEntity m JOIN FETCH m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner WHERE m.player1.name = :playerName OR m.player2.name = :playerName",
-                        MatchEntity.class).setParameter("playerName", playerName).getResultList();
+                        "FROM MatchEntity m JOIN FETCH m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner WHERE m.player1.name = :playerName OR m.player2.name = :playerName ORDER BY m.id ASC",
+
+                MatchEntity.class).setParameter("playerName", playerName).getResultList();
 
                 transaction.commit();
 
@@ -113,7 +114,7 @@ public class FinishedMatchPersistenceService {
             try {
 
                 List<MatchEntity> matchEntityList = session.createQuery(
-                        "FROM MatchEntity m JOIN FETCH m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner", MatchEntity.class).getResultList();
+                        "FROM MatchEntity m JOIN FETCH  m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner ORDER BY m.id ASC", MatchEntity.class).getResultList();
 
                 transaction.commit();
 

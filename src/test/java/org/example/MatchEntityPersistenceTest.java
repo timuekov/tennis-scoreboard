@@ -79,19 +79,8 @@ public class MatchEntityPersistenceTest {
                 boolean foundMatch1 = false;
                 boolean foundMatch2 = false;
 
-                for (
-                        MatchEntity matchEntity : matchEntityList) {
-
-                    if (matchEntity.getId().equals(match1Id)) {
-
-                        foundMatch1 = true;
-                    } else if (matchEntity.getId().equals(match2Id)) {
-                        foundMatch2 = true;
-                    }
-                }
-
-                assertTrue(foundMatch1);
-                assertTrue(foundMatch2);
+                assertEquals(match1Id, matchEntityList.get(0).getId() );
+                assertEquals(match2Id, matchEntityList.get(1).getId());
 
             } finally {
 
