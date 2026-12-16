@@ -75,7 +75,9 @@ public class FinishedMatchPersistenceService {
         return foundPlayer;
     }
 
-    public List<MatchEntity> findFinishedMatchesByPlayerName(String playerName) {
+    public List<MatchEntity> findFinishedMatchesByPlayerName(String playerName, int page, int pageSize) {
+
+        int offset = page * pageSize;
 
         try (Session session = sessionFactory.openSession()) {
 
@@ -86,7 +88,7 @@ public class FinishedMatchPersistenceService {
                 List<MatchEntity> matchEntityList = session.createQuery(
                         "FROM MatchEntity m JOIN FETCH m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner WHERE m.player1.name = :playerName OR m.player2.name = :playerName ORDER BY m.id ASC",
 
-                MatchEntity.class).setParameter("playerName", playerName).getResultList();
+                        MatchEntity.class).setParameter("playerName", playerName).setFirstResult(offset).setMaxResults(pageSize).getResultList();
 
                 transaction.commit();
 
@@ -105,7 +107,58 @@ public class FinishedMatchPersistenceService {
 
     }
 
-    public List<MatchEntity> findAllFinishedMatches() {
+    public long countFinishedMatchesByPlayerName(String playerName) {
+
+        try (Session session = sessionFactory.openSession()) {
+
+            Transaction transaction = session.beginTransaction();
+
+            try {
+
+                long count = session.createQuery("SELECT COUNT(m.id) FROM MatchEntity m WHERE m.player1.name = :playerName OR m.player2.name = :playerName",
+                        Long.class).setParameter("playerName", playerName).getSingleResult();
+                transaction.commit();
+
+                return count;
+
+            } catch (RuntimeException e) {
+
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+                throw e;
+
+            }
+        }
+    }
+
+    public long countAllFinishedMatches() {
+
+        try (Session session = sessionFactory.openSession()) {
+
+            Transaction transaction = session.beginTransaction();
+
+            try {
+
+                long count = session.createQuery("SELECT COUNT(m.id) FROM MatchEntity m", Long.class).getSingleResult();
+                transaction.commit();
+
+                return count;
+
+            } catch (RuntimeException e) {
+
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+                throw e;
+
+            }
+        }
+    }
+
+    public List<MatchEntity> findAllFinishedMatches(int page, int pageSize) {
+
+        int offset = page * pageSize;
 
         try (Session session = sessionFactory.openSession()) {
 
@@ -114,7 +167,8 @@ public class FinishedMatchPersistenceService {
             try {
 
                 List<MatchEntity> matchEntityList = session.createQuery(
-                        "FROM MatchEntity m JOIN FETCH  m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner ORDER BY m.id ASC", MatchEntity.class).getResultList();
+                        "FROM MatchEntity m JOIN FETCH  m.player1 JOIN FETCH m.player2 JOIN FETCH m.winner ORDER BY m.id ASC",
+                        MatchEntity.class).setFirstResult(offset).setMaxResults(pageSize).getResultList();
 
                 transaction.commit();
 
