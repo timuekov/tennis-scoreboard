@@ -58,7 +58,7 @@ public class MatchController {
     }
 
     @GetMapping("/matches")
-    public FinishedMatchesResponse getFinishedMatches(@RequestParam(value = "page", defaultValue = "0") int page,
+    public FinishedMatchesResponse getFinishedMatches(@RequestParam(value = "page", defaultValue = "1") int page,
                                                       @RequestParam(value = "player_name", required = false) String playerName) {
 
         int pageSize = 10;
@@ -66,11 +66,15 @@ public class MatchController {
         List<MatchEntity> matchEntityList;
         long totalMatches;
 
+        if (page < 1) {
+            throw new IllegalArgumentException("Page number must be greater than or equal to 1");
+        }
+
         if (playerName == null) {
-            matchEntityList = finishedMatchPersistenceService.findAllFinishedMatches(page, pageSize);
+            matchEntityList = finishedMatchPersistenceService.findAllFinishedMatches(page - 1, pageSize);
             totalMatches = finishedMatchPersistenceService.countAllFinishedMatches();
         } else {
-            matchEntityList = finishedMatchPersistenceService.findFinishedMatchesByPlayerName(playerName, page, pageSize);
+            matchEntityList = finishedMatchPersistenceService.findFinishedMatchesByPlayerName(playerName, page - 1, pageSize);
             totalMatches = finishedMatchPersistenceService.countFinishedMatchesByPlayerName(playerName);
         }
 

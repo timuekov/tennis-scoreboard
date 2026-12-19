@@ -35,10 +35,20 @@ GET http://localhost:8080/tennis_scoreboard/matches
 
 ###
 GET http://localhost:8080/tennis_scoreboard/matches?page=-1
-GET http://localhost:8080/tennis_scoreboard/matches?page=1
+
+###
+GET http://localhost:8080/tennis_scoreboard/matches?page=0
+
+###
 GET http://localhost:8080/tennis_scoreboard/matches?page=3
 
 
 ###
 GET http://localhost:8080/tennis_scoreboard/matches?player_name=Alex_4ca9205b-df85-4138-8462-f2ab3694ed15
 
+
+###
+GET http://localhost:8080/tennis_scoreboard/matches?page=0&player_name=Novak
+
+###
+GET http://localhost:8080/tennis_scoreboard/matches?page=1&player_name=Novak
